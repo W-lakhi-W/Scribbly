@@ -6,7 +6,6 @@ const BlogCard = ({ blog, onDelete }) => {
   const currentUser = localStorage.getItem("username");
   const accessToken = localStorage.getItem("accessToken");
 
-  // Show edit/delete buttons only if accessToken exists and logged-in user is the owner
   const canEdit = accessToken && currentUser === blog.owner;
 
   const handleDelete = async () => {
@@ -18,7 +17,6 @@ const BlogCard = ({ blog, onDelete }) => {
       });
       onDelete(blog.id);
     } catch (error) {
-      console.error("Failed to delete blog:", error);
       alert("Failed to delete blog. Please try again.");
     }
   };
