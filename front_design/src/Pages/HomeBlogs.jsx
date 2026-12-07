@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import BlogCard from "../Components/BlogCard"; // Adjust import path accordingly
+import { apiUrl } from "../lib/api";
 
 const HomeBlogs = () => {
   const [blogs, setBlogs] = useState([]);
 
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:8000/api/blogs/")
+      .get(apiUrl("/api/blogs/"))
       .then((res) => {
         setBlogs(res.data);
       })

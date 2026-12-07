@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { apiUrl } from "../lib/api";
 
 const BlogViewPage = () => {
   const { id } = useParams();
@@ -13,7 +14,7 @@ const BlogViewPage = () => {
     setError(null);
 
     axios
-      .get(`http://127.0.0.1:8000/api/blogs/${id}/`) // Note trailing slash
+      .get(apiUrl(`/api/blogs/${id}/`))
       .then((res) => {
         setBlog(res.data);
       })

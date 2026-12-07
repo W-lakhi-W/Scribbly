@@ -1,5 +1,6 @@
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { apiUrl } from "../lib/api";
 
 const BlogCard = ({ blog, onDelete }) => {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ const BlogCard = ({ blog, onDelete }) => {
     if (!window.confirm("Are you sure you want to delete this blog?")) return;
 
     try {
-      await axios.delete(`http://localhost:8000/api/blogs/${blog.id}/`, {
+      await axios.delete(apiUrl(`/api/blogs/${blog.id}/`), {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
       onDelete(blog.id);
@@ -24,7 +25,7 @@ const BlogCard = ({ blog, onDelete }) => {
   const handleEdit = async () => {
     try {
       const response = await axios.get(
-        `http://localhost:8000/api/blogs/${blog.id}/`,
+        apiUrl(`/api/blogs/${blog.id}/`),
         {
           headers: { Authorization: `Bearer ${accessToken}` },
         }

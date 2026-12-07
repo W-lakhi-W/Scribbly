@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { apiUrl } from "../lib/api";
 
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
@@ -63,7 +64,7 @@ const RegisterPage = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8000/api/register/", {
+      const response = await fetch(apiUrl("/api/register/"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -17,6 +17,7 @@ from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
+
 # --- User Registration ---
 class RegisterView(APIView):
     permission_classes = [permissions.AllowAny]
@@ -52,7 +53,7 @@ class BlogListCreateView(generics.ListCreateAPIView):
     """
     serializer_class = BlogSerializer
     queryset = Blog.objects.all().order_by('-created_at')
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly, IsOwnerOrReadOnly]
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)

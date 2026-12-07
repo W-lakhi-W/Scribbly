@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import BlogCard from "../Components/BlogCard";
 import axios from "axios";
+import { apiUrl } from "../lib/api";
 
 const Dashboard = () => {
   const [blogs, setBlogs] = useState([]);
@@ -12,7 +13,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:8000/api/dashboard/blogs/", {
+      .get(apiUrl("/api/dashboard/blogs/"), {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
         },

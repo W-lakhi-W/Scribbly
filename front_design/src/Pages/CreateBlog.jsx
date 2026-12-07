@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useAuth } from "../context/Authcontext";
 import TiptapEditor from "../Components/TiptapEditor";
+import { apiUrl } from "../lib/api";
 
 const CreateBlog = () => {
   const [title, setTitle] = useState("");
@@ -42,7 +43,7 @@ const CreateBlog = () => {
       formData.append("title", title);
       formData.append("content", content);
 
-      await axios.post("http://127.0.0.1:8000/api/blogs/", formData, {
+      await axios.post(apiUrl("/api/blogs/"), formData, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",

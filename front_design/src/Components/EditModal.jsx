@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import TiptapEditor from "./TiptapEditor"; // Adjust path as needed
+import { apiUrl } from "../lib/api";
 
 function EditModal() {
   const { id } = useParams(); // blog id from URL param
@@ -26,7 +27,7 @@ function EditModal() {
       setLoadingBlog(true);
       const token = localStorage.getItem("accessToken");
       axios
-        .get(`http://127.0.0.1:8000/api/blogs/${id}/`, {
+        .get(apiUrl(`/api/blogs/${id}/`), {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         })
         .then((res) => {
@@ -71,7 +72,7 @@ function EditModal() {
 
     try {
       await axios.put(
-        `http://127.0.0.1:8000/api/blogs/${blog.id}/`,
+        apiUrl(`/api/blogs/${blog.id}/`),
         { title, content },
         {
           headers: {
